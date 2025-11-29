@@ -1,0 +1,93 @@
+{
+  "app": {
+    "name": "GoldCommerce",
+    "tagline": "Premium Gold and Jewelry E-commerce Platform"
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "cart": "Cart",
+    "orders": "Orders",
+    "account": "Account"
+  },
+  "home": {
+    "welcome": "Welcome to GoldCommerce",
+    "featured_products": "Featured Products",
+    "shop_now": "Shop Now",
+    "about": "About GoldCommerce",
+    "about_text": "GoldCommerce is a premium platform for buying and selling gold and jewelry with secure transactions and KYC compliance."
+  },
+  "products": {
+    "title": "Our Products",
+    "search_placeholder": "Search for products...",
+    "filter_by_category": "Filter by Category",
+    "filter_by_price": "Filter by Price",
+    "out_of_stock": "Out of Stock",
+    "add_to_cart": "Add to Cart",
+    "view_details": "View Details",
+    "weight": "Weight: {weight} g",
+    "carat": "Carat: {carat}k",
+    "price": "Price: {price} SAR"
+  },
+  "cart": {
+    "title": "Your Shopping Cart",
+    "product": "Product",
+    "price": "Price",
+    "quantity": "Quantity",
+    "total": "Total",
+    "update": "Update",
+    "remove": "Remove",
+    "continue_shopping": "Continue Shopping",
+    "checkout": "Checkout",
+    "empty": "Your cart is empty",
+    "kyc_required": "KYC verification is required for orders above 50,000 SAR"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "shipping_address": "Shipping Address",
+    "name": "Name",
+    "phone": "Phone",
+    "city": "City",
+    "area": "Area",
+    "street": "Street",
+    "building": "Building",
+    "floor": "Floor",
+    "apartment": "Apartment",
+    "notes": "Notes",
+    "order_total": "Order Total",
+    "place_order": "Place Order",
+    "payment_method": "Payment Method",
+    "mada": "Mada",
+    "sadad": "Sadad",
+    "credit_card": "Credit Card",
+    "kyc_verification": "KYC Verification Required",
+    "kyc_text": "Orders exceeding 50,000 SAR require KYC verification. Please complete your KYC before proceeding."
+  },
+  "orders": {
+    "title": "Your Orders",
+    "order_number": "Order #",
+    "date": "Date",
+    "status": "Status",
+    "total": "Total",
+    "view_details": "View Details",
+    "no_orders": "You have no orders yet"
+  },
+  "kyc": {
+    "title": "KYC Verification",
+    "subtitle": "Verify your identity for high-value purchases",
+    "id_number": "ID Number",
+    "id_type": "ID Type",
+    "id_type_national": "National ID",
+    "id_type_passport": "Passport",
+    "upload_id": "Upload ID Document",
+    "upload_selfie": "Upload Selfie with ID",
+    "submit": "Submit for Verification",
+    "pending": "Verification Pending",
+    "approved": "Verification Approved",
+    "rejected": "Verification Rejected",
+    "instructions": "Please upload a clear photo of your ID and a selfie holding your ID for verification"
+  },
+  "footer": {
+    "copyright": "© 2023 GoldCommerce. All rights reserved."
+  }
+}

@@ -1,0 +1,138 @@
+/* Custom styles for Car Parts Shop */
+
+/* Product grid layout */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Product card styles */
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Cart dropdown styles */
+#cart-dropdown {
+  display: none;
+}
+
+#mini-cart:hover #cart-dropdown {
+  display: block;
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+/* Animation for loading states */
+.loading {
+  opacity: 0.6;
+}
+
+/* Button styles */
+.btn-primary {
+  background-color: #3b82f6;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #2563eb;
+}
+
+/* Form styles */
+.form-input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+}
+
+/* Table styles for order history */
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.order-table th,
+.order-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.order-table th {
+  background-color: #f3f4f6;
+  font-weight: 600;
+}
+
+/* Category card styles */
+.category-card {
+  text-align: center;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.category-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Checkout steps */
+.checkout-steps {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.checkout-step {
+  text-align: center;
+  flex: 1;
+  position: relative;
+}
+
+.checkout-step:not(:last-child):after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  right: -50%;
+  height: 2px;
+  background-color: #d1d5db;
+  z-index: 1;
+}
+
+.checkout-step .step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #d1d5db;
+  color: white;
+  margin: 0 auto 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.checkout-step.active .step-number {
+  background-color: #3b82f6;
+}
+
+.checkout-step.completed .step-number {
+  background-color: #10b981;
+}

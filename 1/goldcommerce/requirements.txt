@@ -1,0 +1,12 @@
+Django>=5.2.8
+djangorestframework>=3.16.1
+psycopg2-binary>=2.9.11
+redis>=7.1.0
+gunicorn>=23.0.0
+python-decouple>=3.8
+Pillow>=12.0.0
+django-cors-headers>=4.3.1
+cryptography>=43.0.0
+django-model-utils>=4.5.1
+django-filter>=24.2
+django-redis>=5.0.0

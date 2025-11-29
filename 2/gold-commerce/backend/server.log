@@ -1,0 +1,29 @@
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /health                   --> main.RegisterSimplifiedRoutes.func1 (4 handlers)
+[GIN-debug] GET    /api/v1/products/         --> main.RegisterSimplifiedRoutes.func2 (4 handlers)
+[GIN-debug] GET    /api/v1/products/:id      --> main.RegisterSimplifiedRoutes.func3 (4 handlers)
+[GIN-debug] POST   /api/v1/products/         --> main.RegisterSimplifiedRoutes.func4 (4 handlers)
+[GIN-debug] GET    /api/v1/cart/             --> main.RegisterSimplifiedRoutes.func5 (4 handlers)
+[GIN-debug] POST   /api/v1/cart/add          --> main.RegisterSimplifiedRoutes.func6 (4 handlers)
+[GIN-debug] GET    /api/v1/orders/           --> main.RegisterSimplifiedRoutes.func7 (4 handlers)
+[GIN-debug] POST   /api/v1/orders/           --> main.RegisterSimplifiedRoutes.func8 (4 handlers)
+[GIN-debug] POST   /api/v1/payments/process  --> main.RegisterSimplifiedRoutes.func9 (4 handlers)
+[GIN-debug] POST   /api/v1/payments/mada     --> main.RegisterSimplifiedRoutes.func10 (4 handlers)
+[GIN-debug] POST   /api/v1/payments/sadad    --> main.RegisterSimplifiedRoutes.func11 (4 handlers)
+[GIN-debug] GET    /api/v1/kyc/:id           --> main.RegisterSimplifiedRoutes.func12 (4 handlers)
+[GIN-debug] POST   /api/v1/kyc/verify        --> main.RegisterSimplifiedRoutes.func13 (4 handlers)
+2025/11/28 03:55:11 Starting server on port 8080
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://pkg.go.dev/github.com/gin-gonic/gin#readme-don-t-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+[GIN] 2025/11/28 - 03:55:23 | 200 |      81.159µs |             ::1 | GET      "/health"
+[GIN] 2025/11/28 - 03:55:45 | 200 |      75.083µs |             ::1 | GET      "/api/v1/products/"
+[GIN] 2025/11/28 - 03:55:58 | 200 |      80.251µs |             ::1 | GET      "/api/v1/cart/"
+[GIN] 2025/11/28 - 03:56:07 | 200 |      51.266µs |             ::1 | POST     "/api/v1/payments/mada"
+[GIN] 2025/11/28 - 04:01:39 | 404 |     195.282µs |       127.0.0.1 | GET      "/"
+[GIN] 2025/11/28 - 04:19:01 | 200 |    47.17109ms |             ::1 | GET      "/health"

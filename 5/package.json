@@ -1,0 +1,49 @@
+{
+  "name": "carparts-shop",
+  "version": "1.0.0",
+  "description": "Car Parts Shop with Node.js + Express + htmx + Alpine.js + MariaDB",
+  "main": "backend/src/server.js",
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "dev": "nodemon backend/src/server.js",
+    "dev-nodb": "nodemon dev-server.js",
+    "dev-nolimit": "nodemon dev-server-no-rate-limit.js",
+    "migrate": "node migrate.js",
+    "test": "jest"
+  },
+  "keywords": [
+    "carparts",
+    "ecommerce",
+    "htmx",
+    "alpinejs",
+    "mariadb"
+  ],
+  "author": "Saleh",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "connect-redis": "^7.1.0",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^6.10.0",
+    "express-session": "^1.17.3",
+    "helmet": "^7.0.0",
+    "ioredis": "^5.3.2",
+    "joi": "^17.9.2",
+    "jsonwebtoken": "^9.0.2",
+    "knex": "^3.0.1",
+    "mariadb": "^3.2.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.15.3",
+    "objection": "^3.0.1",
+    "rate-limit-redis": "^4.2.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.6.2",
+    "nodemon": "^3.0.1",
+    "supertest": "^6.3.3"
+  }
+}

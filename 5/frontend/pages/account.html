@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account - Car Parts Shop</title>
+  <link rel="icon" type="image/svg+xml" href="/public/favicon.svg">
+  <script src="https://unpkg.com/htmx.org@1.8.4"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100">
+  <header class="bg-blue-600 text-white p-4 shadow-md">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold"><i class="fas fa-car"></i> Car Parts Shop</h1>
+      
+      <div class="flex items-center space-x-4">
+        <div id="mini-cart" hx-get="/cart" hx-trigger="load, every 30s" hx-target="#mini-cart" hx-swap="outerHTML">
+          <!-- Cart will load here via htmx -->
+        </div>
+        
+        <div x-data="{ open: false }" class="relative">
+          <button @click="open = !open" class="bg-blue-700 hover:bg-blue-800 px-4 py-2 rounded">
+            <i class="fas fa-user"></i> Account
+          </button>
+          
+          <div x-show="open" @click.outside="open = false" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50">
+            <a href="/account" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Profile</a>
+            <a href="/orders" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Orders</a>
+            <a href="/settings" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Settings</a>
+            <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100" hx-post="/auth/logout" hx-target="body">Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="bg-gray-800 text-white">
+    <div class="container mx-auto">
+      <ul class="flex space-x-6 py-3">
+        <li><a href="/" class="nav-link hover:text-blue-300" data-page="home">Home</a></li>
+        <li><a href="/products" class="nav-link hover:text-blue-300" data-page="products">All Products</a></li>
+        <li><a href="/cars" class="nav-link hover:text-blue-300" data-page="cars">Cars</a></li>
+        <li><a href="/categories" class="nav-link hover:text-blue-300" data-page="categories">Categories</a></li>
+        <li><a href="/deals" class="nav-link hover:text-blue-300" data-page="deals">Deals</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <script>
+    // Set active nav link based on current page
+    document.addEventListener('DOMContentLoaded', function() {
+      const path = window.location.pathname;
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      navLinks.forEach(link => {
+        link.classList.remove('text-blue-300', 'font-bold');
+
+        // Check if the link's page matches the current path
+        const page = link.getAttribute('data-page');
+        if (path === '/' && page === 'home') {
+          link.classList.add('text-blue-300', 'font-bold');
+        } else if (path.includes(page) && page !== 'home') {
+          link.classList.add('text-blue-300', 'font-bold');
+        }
+      });
+    });
+  </script>
+
+  <main class="container mx-auto py-6">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6">Account Dashboard</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- User Info Card -->
+        <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+          <h3 class="text-xl font-semibold mb-4">Account Information</h3>
+          
+          <div class="mb-4">
+            <label class="block text-gray-700 mb-2">Name</label>
+            <p id="user-name" class="bg-gray-100 p-2 rounded">Loading...</p>
+          </div>
+          
+          <div class="mb-4">
+            <label class="block text-gray-700 mb-2">Email</label>
+            <p id="user-email" class="bg-gray-100 p-2 rounded">Loading...</p>
+          </div>
+          
+          <div class="mb-4">
+            <label class="block text-gray-700 mb-2">Phone</label>
+            <p id="user-phone" class="bg-gray-100 p-2 rounded">Not provided</p>
+          </div>
+          
+          <div class="mb-4">
+            <label class="block text-gray-700 mb-2">Account Type</label>
+            <p id="user-type" class="bg-gray-100 p-2 rounded">Customer</p>
+          </div>
+          
+          <button 
+            class="bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 rounded"
+            hx-get="/auth/profile" 
+            hx-target="#profile-data" 
+            hx-swap="innerHTML"
+          >
+            Refresh Profile
+          </button>
+        </div>
+        
+        <!-- Account Actions -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+          <h3 class="text-xl font-semibold mb-4">Account Actions</h3>
+          
+          <ul class="space-y-2">
+            <li>
+              <a href="/orders" class="block py-2 px-4 bg-gray-100 hover:bg-gray-200 rounded">
+                <i class="fas fa-file-invoice mr-2"></i> My Orders
+              </a>
+            </li>
+            <li>
+              <a href="/settings" class="block py-2 px-4 bg-gray-100 hover:bg-gray-200 rounded">
+                <i class="fas fa-cog mr-2"></i> Account Settings
+              </a>
+            </li>
+            <li>
+              <a href="/addresses" class="block py-2 px-4 bg-gray-100 hover:bg-gray-200 rounded">
+                <i class="fas fa-map-marker-alt mr-2"></i> Address Book
+              </a>
+            </li>
+            <li>
+              <a href="/password-change" class="block py-2 px-4 bg-gray-100 hover:bg-gray-200 rounded">
+                <i class="fas fa-lock mr-2"></i> Change Password
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Profile data will be loaded here via htmx -->
+      <div id="profile-data" class="mt-6"></div>
+    </div>
+  </main>
+
+  <footer class="bg-gray-800 text-white py-8 mt-10">
+    <div class="container mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-lg font-bold mb-4">Car Parts Shop</h3>
+          <p class="text-gray-400">Your trusted source for quality auto parts since 2023.</p>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white">About Us</a></li>
+            <li><a href="#" class="hover:text-white">Contact</a></li>
+            <li><a href="#" class="hover:text-white">Shipping Info</a></li>
+            <li><a href="#" class="hover:text-white">Return Policy</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold mb-4">Customer Service</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white">FAQs</a></li>
+            <li><a href="#" class="hover:text-white">Order Status</a></li>
+            <li><a href="#" class="hover:text-white">Warranty</a></li>
+            <li><a href="#" class="hover:text-white">Track Order</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold mb-4">Contact Info</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><i class="fas fa-map-marker-alt mr-2"></i> 123 Auto Street, City</li>
+            <li><i class="fas fa-phone mr-2"></i> (555) 123-4567</li>
+            <li><i class="fas fa-envelope mr-2"></i> info@carparts.com</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+        <p>&copy; 2023 Car Parts Shop. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Load user profile data when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      htmx.ajax('GET', '/auth/profile', { target: '#profile-data', swap: 'innerHTML' });
+    });
+  </script>
+</body>
+</html>

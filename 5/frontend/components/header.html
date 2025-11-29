@@ -1,0 +1,25 @@
+<!-- Header Component -->
+<header class="bg-blue-600 text-white p-4 shadow-md">
+  <div class="container mx-auto flex justify-between items-center">
+    <h1 class="text-2xl font-bold"><i class="fas fa-car"></i> Car Parts Shop</h1>
+    
+    <div class="flex items-center space-x-4">
+      <div id="mini-cart" hx-get="/cart" hx-trigger="load, every 30s" hx-target="#mini-cart" hx-swap="outerHTML">
+        <!-- Cart will load here via htmx -->
+      </div>
+      
+      <div x-data="{ open: false }" class="relative">
+        <button @click="open = !open" class="bg-blue-700 hover:bg-blue-800 px-4 py-2 rounded">
+          <i class="fas fa-user"></i> Account
+        </button>
+        
+        <div x-show="open" @click.outside="open = false" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50">
+          <a href="/account" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Profile</a>
+          <a href="/orders" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Orders</a>
+          <a href="/settings" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Settings</a>
+          <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100" hx-post="/auth/logout" hx-target="body">Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
